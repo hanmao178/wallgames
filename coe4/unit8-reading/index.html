@@ -84,4 +84,8 @@ function finish(){
  '<button id="next" style="display:inline-block" onclick="location.reload()">再玩一次</button></div>';
 }
 show();
+</script><script id="yfont">
+(function(){function fix(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const nodes=[];while(w.nextNode()){if(w.currentNode.nodeValue.includes('Y'))nodes.push(w.currentNode)}
+nodes.forEach(n=>{const frag=document.createDocumentFragment();n.nodeValue.split('Y').forEach((part,i,arr)=>{frag.appendChild(document.createTextNode(part));if(i<arr.length-1){const s=document.createElement('span');s.style.fontFamily="'MS PGothic','MS Gothic',sans-serif";s.textContent='Y';frag.appendChild(s)}});n.parentNode.replaceChild(frag,n)})}
+new MutationObserver(()=>fix(document.body)).observe(document.body,{childList:true,subtree:true});fix(document.body)})();
 </script></body></html>

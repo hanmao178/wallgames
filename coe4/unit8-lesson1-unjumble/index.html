@@ -71,4 +71,8 @@ function finish(){document.getElementById('fill').style.width='100%';sFinish();
  app.innerHTML='<div class="center"><h1>完成！</h1><div class="stars">'+'★'.repeat(stars)+'☆'.repeat(3-stars)+'</div><p style="font-size:24px;font-weight:700">得分 '+score+'　時間 '+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')+'</p>'+(wrong.length?'<h2>錯題回顧</h2>'+wrong.map(q=>'<p>'+q+'</p>').join(''):'<p>全部一次答對，太厲害了！</p>')+'<button class="act" onclick="location.reload()">再玩一次</button></div>';
 }
 show();
+</script><script id="yfont">
+(function(){function fix(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const nodes=[];while(w.nextNode()){if(w.currentNode.nodeValue.includes('Y'))nodes.push(w.currentNode)}
+nodes.forEach(n=>{const frag=document.createDocumentFragment();n.nodeValue.split('Y').forEach((part,i,arr)=>{frag.appendChild(document.createTextNode(part));if(i<arr.length-1){const s=document.createElement('span');s.style.fontFamily="'MS PGothic','MS Gothic',sans-serif";s.textContent='Y';frag.appendChild(s)}});n.parentNode.replaceChild(frag,n)})}
+new MutationObserver(()=>fix(document.body)).observe(document.body,{childList:true,subtree:true});fix(document.body)})();
 </script></body></html>
