@@ -91,7 +91,8 @@ function finish(){document.getElementById('fill').style.width='100%';sFinish();
 }
 show();
 </script><script id="yfont">
-(function(){function fix(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const nodes=[];while(w.nextNode()){if(w.currentNode.nodeValue.includes('Y'))nodes.push(w.currentNode)}
-nodes.forEach(n=>{const frag=document.createDocumentFragment();n.nodeValue.split('Y').forEach((part,i,arr)=>{frag.appendChild(document.createTextNode(part));if(i<arr.length-1){const s=document.createElement('span');s.style.fontFamily="'MS PGothic','MS Gothic',sans-serif";s.textContent='Y';frag.appendChild(s)}});n.parentNode.replaceChild(frag,n)})}
-new MutationObserver(()=>fix(document.body)).observe(document.body,{childList:true,subtree:true});fix(document.body)})();
+(function(){let busy=false;function fix(root){if(busy)return;busy=true;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const nodes=[];while(w.nextNode()){const n=w.currentNode;if(n.nodeValue.includes('Y')&&n.parentNode.tagName!=='SPAN')nodes.push(n)}
+nodes.forEach(n=>{const frag=document.createDocumentFragment();n.nodeValue.split('Y').forEach((part,i,arr)=>{frag.appendChild(document.createTextNode(part));if(i<arr.length-1){const s=document.createElement('span');s.style.fontFamily="'MS PGothic','MS Gothic',sans-serif";s.textContent='Y';frag.appendChild(s)}});n.parentNode.replaceChild(frag,n)});busy=false}
+const obs=new MutationObserver(()=>{obs.disconnect();fix(document.body);obs.observe(document.body,{childList:true,subtree:true})});
+obs.observe(document.body,{childList:true,subtree:true});fix(document.body)})();
 </script></body></html>
