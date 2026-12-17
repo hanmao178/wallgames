@@ -28,7 +28,7 @@ div[style*="clamp(30px"]{font-size:clamp(39px,7.8vw,68px)!important}
 <header><span class="pill" id="prog"></span><span class="pill" id="timer">⏱ 0:00</span><span class="pill" id="score">得分 0</span><button id="soundBtn">🔊 音效開</button></header>
 <div id="bar"><div id="fill"></div></div><main id="app"></main>
 <script>
-const QS=[{"s": "Is it a camera?", "zh": "它是一台相機嗎？"}, {"s": "It's really long.", "zh": "它真的很長。"}, {"s": "Is it an old bag?", "zh": "它是一個舊包包嗎？"}, {"s": "Yes, it is.", "zh": "是的，它是。"}, {"s": "No, it isn't.", "zh": "不，它不是。"}, {"s": "I like it!", "zh": "我喜歡它！"}, {"s": "It's a jump rope.", "zh": "它是一條跳繩。"}, {"s": "It's really big.", "zh": "它真的很大。"}, {"s": "Is it new?", "zh": "它是新的嗎？"}, {"s": "That's my camera.", "zh": "那是我的相機。"}, {"s": "Is it long?", "zh": "它很長嗎？"}, {"s": "It's an old bag.", "zh": "它是一個舊包包。"}];let i=0,score=0,firstTry=true,sound=true,sec=0,wrong=[],placed=[];
+const QS=[{"en": "Is it a camera?", "zh": "它是一台相機嗎？"}, {"en": "It's really long.", "zh": "它真的很長。"}, {"en": "Is it an old bag?", "zh": "它是一個舊包包嗎？"}, {"en": "Yes, it is.", "zh": "是的，它是。"}, {"en": "No, it isn't.", "zh": "不，它不是。"}, {"en": "I like it!", "zh": "我喜歡它！"}, {"en": "It's a jump rope.", "zh": "它是一條跳繩。"}, {"en": "It's really big.", "zh": "它真的很大。"}, {"en": "Is it new?", "zh": "它是新的嗎？"}, {"en": "That's my camera.", "zh": "那是我的相機。"}, {"en": "Is it long?", "zh": "它很長嗎？"}, {"en": "It's an old bag.", "zh": "它是一個舊包包。"}];let i=0,score=0,firstTry=true,sound=true,sec=0,wrong=[],placed=[];
 const app=document.getElementById('app');
 setInterval(()=>{sec++;document.getElementById('timer').textContent='⏱ '+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')},1000);
 let AC;function ac(){if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();return AC}

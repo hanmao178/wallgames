@@ -28,7 +28,7 @@ div[style*="clamp(30px"]{font-size:clamp(39px,7.8vw,68px)!important}
 <header><span class="pill" id="prog"></span><span class="pill" id="timer">⏱ 0:00</span><span class="pill" id="score">得分 0</span><button id="soundBtn">🔊 音效開</button></header>
 <div id="bar"><div id="fill"></div></div><main id="app"></main>
 <script>
-const QS=[{"s": "What is it?", "zh": "它是什麼？"}, {"s": "What color is it?", "zh": "它是什麼顏色？"}, {"s": "It is a bike.", "zh": "它是一輛腳踏車。"}, {"s": "It is orange.", "zh": "它是橘色的。"}, {"s": "It is a robot.", "zh": "它是一個機器人。"}, {"s": "Good afternoon, Nick!", "zh": "午安，Nick！"}, {"s": "It is nice.", "zh": "它很好看。"}, {"s": "It is yellow and red.", "zh": "它是黃色和紅色的。"}, {"s": "What is that?", "zh": "那是什麼？"}, {"s": "It is black and white.", "zh": "它是黑色和白色的。"}];let i=0,score=0,firstTry=true,sound=true,sec=0,wrong=[],placed=[];
+const QS=[{"en": "What is it?", "zh": "它是什麼？"}, {"en": "What color is it?", "zh": "它是什麼顏色？"}, {"en": "It is a bike.", "zh": "它是一輛腳踏車。"}, {"en": "It is orange.", "zh": "它是橘色的。"}, {"en": "It is a robot.", "zh": "它是一個機器人。"}, {"en": "Good afternoon, Nick!", "zh": "午安，Nick！"}, {"en": "It is nice.", "zh": "它很好看。"}, {"en": "It is yellow and red.", "zh": "它是黃色和紅色的。"}, {"en": "What is that?", "zh": "那是什麼？"}, {"en": "It is black and white.", "zh": "它是黑色和白色的。"}];let i=0,score=0,firstTry=true,sound=true,sec=0,wrong=[],placed=[];
 const app=document.getElementById('app');
 setInterval(()=>{sec++;document.getElementById('timer').textContent='⏱ '+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')},1000);
 let AC;function ac(){if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();return AC}

@@ -28,7 +28,7 @@ div[style*="clamp(30px"]{font-size:clamp(39px,7.8vw,68px)!important}
 <header><span class="pill" id="prog"></span><span class="pill" id="timer">⏱ 0:00</span><span class="pill" id="score">得分 0</span><button id="soundBtn">🔊 音效開</button></header>
 <div id="bar"><div id="fill"></div></div><main id="app"></main>
 <script>
-const QS=[{"s": "Where are the cookies?", "zh": "餅乾在哪裡？"}, {"s": "They're under the table.", "zh": "它們在桌子底下。"}, {"s": "There are six eggs.", "zh": "有六顆蛋。"}, {"s": "Where is the cookie?", "zh": "餅乾在哪裡？"}, {"s": "It's in the box.", "zh": "它在盒子裡。"}, {"s": "There are hamburgers.", "zh": "有漢堡。"}, {"s": "Where are the eggs?", "zh": "蛋在哪裡？"}, {"s": "I don't know.", "zh": "我不知道。"}, {"s": "Here you are.", "zh": "給你。"}];let i=0,score=0,firstTry=true,sound=true,sec=0,wrong=[],placed=[];
+const QS=[{"en": "Where are the cookies?", "zh": "餅乾在哪裡？"}, {"en": "They're under the table.", "zh": "它們在桌子底下。"}, {"en": "There are six eggs.", "zh": "有六顆蛋。"}, {"en": "Where is the cookie?", "zh": "餅乾在哪裡？"}, {"en": "It's in the box.", "zh": "它在盒子裡。"}, {"en": "There are hamburgers.", "zh": "有漢堡。"}, {"en": "Where are the eggs?", "zh": "蛋在哪裡？"}, {"en": "I don't know.", "zh": "我不知道。"}, {"en": "Here you are.", "zh": "給你。"}];let i=0,score=0,firstTry=true,sound=true,sec=0,wrong=[],placed=[];
 const app=document.getElementById('app');
 setInterval(()=>{sec++;document.getElementById('timer').textContent='⏱ '+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')},1000);
 let AC;function ac(){if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();return AC}

@@ -28,7 +28,7 @@ div[style*="clamp(30px"]{font-size:clamp(39px,7.8vw,68px)!important}
 <header><span class="pill" id="prog"></span><span class="pill" id="timer">⏱ 0:00</span><span class="pill" id="score">得分 0</span><button id="soundBtn">🔊 音效開</button></header>
 <div id="bar"><div id="fill"></div></div><main id="app"></main>
 <script>
-const QS=[{"s": "I have a marker.", "zh": "我有一支麥克筆。"}, {"s": "What does she have?", "zh": "她有什麼？"}, {"s": "He has a colored pencil.", "zh": "他有一支色鉛筆。"}, {"s": "What do you want?", "zh": "你想要什麼？"}, {"s": "What does he want?", "zh": "他想要什麼？"}, {"s": "I want a stapler.", "zh": "我想要一台釘書機。"}, {"s": "She wants a stapler.", "zh": "她想要一台釘書機。"}];let i=0,score=0,firstTry=true,sound=true,sec=0,wrong=[],placed=[];
+const QS=[{"en": "I have a marker.", "zh": "我有一支麥克筆。"}, {"en": "What does she have?", "zh": "她有什麼？"}, {"en": "He has a colored pencil.", "zh": "他有一支色鉛筆。"}, {"en": "What do you want?", "zh": "你想要什麼？"}, {"en": "What does he want?", "zh": "他想要什麼？"}, {"en": "I want a stapler.", "zh": "我想要一台釘書機。"}, {"en": "She wants a stapler.", "zh": "她想要一台釘書機。"}];let i=0,score=0,firstTry=true,sound=true,sec=0,wrong=[],placed=[];
 const app=document.getElementById('app');
 setInterval(()=>{sec++;document.getElementById('timer').textContent='⏱ '+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')},1000);
 let AC;function ac(){if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();return AC}

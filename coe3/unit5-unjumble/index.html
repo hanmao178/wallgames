@@ -28,7 +28,7 @@ div[style*="clamp(30px"]{font-size:clamp(39px,7.8vw,68px)!important}
 <header><span class="pill" id="prog"></span><span class="pill" id="timer">⏱ 0:00</span><span class="pill" id="score">得分 0</span><button id="soundBtn">🔊 音效開</button></header>
 <div id="bar"><div id="fill"></div></div><main id="app"></main>
 <script>
-const QS=[{"s": "Does she have long hair?", "zh": "她有長頭髮嗎？"}, {"s": "Yes, she does.", "zh": "是的，她有。"}, {"s": "She has a round face.", "zh": "她有一張圓臉。"}, {"s": "What does she look like?", "zh": "她長什麼樣子？"}, {"s": "He has short hair.", "zh": "他有短頭髮。"}, {"s": "She has black hair.", "zh": "她有黑色的頭髮。"}, {"s": "Does he have big eyes?", "zh": "他有大眼睛嗎？"}, {"s": "No, he doesn't.", "zh": "不，他沒有。"}, {"s": "My sister is tall.", "zh": "我姊姊很高。"}, {"s": "She has a small face.", "zh": "她有一張小臉。"}];let i=0,score=0,firstTry=true,sound=true,sec=0,wrong=[],placed=[];
+const QS=[{"en": "Does she have long hair?", "zh": "她有長頭髮嗎？"}, {"en": "Yes, she does.", "zh": "是的，她有。"}, {"en": "She has a round face.", "zh": "她有一張圓臉。"}, {"en": "What does she look like?", "zh": "她長什麼樣子？"}, {"en": "He has short hair.", "zh": "他有短頭髮。"}, {"en": "She has black hair.", "zh": "她有黑色的頭髮。"}, {"en": "Does he have big eyes?", "zh": "他有大眼睛嗎？"}, {"en": "No, he doesn't.", "zh": "不，他沒有。"}, {"en": "My sister is tall.", "zh": "我姊姊很高。"}, {"en": "She has a small face.", "zh": "她有一張小臉。"}];let i=0,score=0,firstTry=true,sound=true,sec=0,wrong=[],placed=[];
 const app=document.getElementById('app');
 setInterval(()=>{sec++;document.getElementById('timer').textContent='⏱ '+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')},1000);
 let AC;function ac(){if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();return AC}

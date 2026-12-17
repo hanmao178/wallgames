@@ -28,7 +28,7 @@ div[style*="clamp(30px"]{font-size:clamp(39px,7.8vw,68px)!important}
 <header><span class="pill" id="prog"></span><span class="pill" id="timer">⏱ 0:00</span><span class="pill" id="score">得分 0</span><button id="soundBtn">🔊 音效開</button></header>
 <div id="bar"><div id="fill"></div></div><main id="app"></main>
 <script>
-const QS=[{"s": "What is this?", "zh": "這是什麼？"}, {"s": "What is that?", "zh": "那是什麼？"}, {"s": "This is a pencil.", "zh": "這是一支鉛筆。"}, {"s": "That is an eraser.", "zh": "那是一塊橡皮擦。"}, {"s": "This is a pencil case.", "zh": "這是一個鉛筆盒。"}, {"s": "That is a backpack.", "zh": "那是一個背包。"}, {"s": "This is a map.", "zh": "這是一張地圖。"}, {"s": "It is a crayon.", "zh": "它是一支蠟筆。"}, {"s": "That is your notebook.", "zh": "那是你的筆記本。"}, {"s": "That is a map.", "zh": "那是一張地圖。"}];let i=0,score=0,firstTry=true,sound=true,sec=0,wrong=[],placed=[];
+const QS=[{"en": "What is this?", "zh": "這是什麼？"}, {"en": "What is that?", "zh": "那是什麼？"}, {"en": "This is a pencil.", "zh": "這是一支鉛筆。"}, {"en": "That is an eraser.", "zh": "那是一塊橡皮擦。"}, {"en": "This is a pencil case.", "zh": "這是一個鉛筆盒。"}, {"en": "That is a backpack.", "zh": "那是一個背包。"}, {"en": "This is a map.", "zh": "這是一張地圖。"}, {"en": "It is a crayon.", "zh": "它是一支蠟筆。"}, {"en": "That is your notebook.", "zh": "那是你的筆記本。"}, {"en": "That is a map.", "zh": "那是一張地圖。"}];let i=0,score=0,firstTry=true,sound=true,sec=0,wrong=[],placed=[];
 const app=document.getElementById('app');
 setInterval(()=>{sec++;document.getElementById('timer').textContent='⏱ '+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')},1000);
 let AC;function ac(){if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();return AC}

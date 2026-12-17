@@ -28,7 +28,7 @@ div[style*="clamp(30px"]{font-size:clamp(39px,7.8vw,68px)!important}
 <header><span class="pill" id="prog"></span><span class="pill" id="timer">⏱ 0:00</span><span class="pill" id="score">得分 0</span><button id="soundBtn">🔊 音效開</button></header>
 <div id="bar"><div id="fill"></div></div><main id="app"></main>
 <script>
-const QS=[{"s": "He isn't a nurse.", "zh": "他不是護理師。"}, {"s": "She's a doctor.", "zh": "她是醫生。"}, {"s": "Is he a cook?", "zh": "他是廚師嗎？"}, {"s": "They're good singers.", "zh": "他們是很好的歌手。"}, {"s": "They aren't singers.", "zh": "他們不是歌手。"}, {"s": "Are they vets?", "zh": "他們是獸醫嗎？"}, {"s": "I'm not a student.", "zh": "我不是學生。"}, {"s": "We aren't students.", "zh": "我們不是學生。"}];let i=0,score=0,firstTry=true,sound=true,sec=0,wrong=[],placed=[];
+const QS=[{"en": "He isn't a nurse.", "zh": "他不是護理師。"}, {"en": "She's a doctor.", "zh": "她是醫生。"}, {"en": "Is he a cook?", "zh": "他是廚師嗎？"}, {"en": "They're good singers.", "zh": "他們是很好的歌手。"}, {"en": "They aren't singers.", "zh": "他們不是歌手。"}, {"en": "Are they vets?", "zh": "他們是獸醫嗎？"}, {"en": "I'm not a student.", "zh": "我不是學生。"}, {"en": "We aren't students.", "zh": "我們不是學生。"}];let i=0,score=0,firstTry=true,sound=true,sec=0,wrong=[],placed=[];
 const app=document.getElementById('app');
 setInterval(()=>{sec++;document.getElementById('timer').textContent='⏱ '+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')},1000);
 let AC;function ac(){if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();return AC}

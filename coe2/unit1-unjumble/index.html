@@ -28,7 +28,7 @@ div[style*="clamp(30px"]{font-size:clamp(39px,7.8vw,68px)!important}
 <header><span class="pill" id="prog"></span><span class="pill" id="timer">⏱ 0:00</span><span class="pill" id="score">得分 0</span><button id="soundBtn">🔊 音效開</button></header>
 <div id="bar"><div id="fill"></div></div><main id="app"></main>
 <script>
-const QS=[{"s": "Do you have a boat?", "zh": "你有一艘船嗎？"}, {"s": "He has a glove.", "zh": "他有一隻手套。"}, {"s": "She doesn't have a glove.", "zh": "她沒有手套。"}, {"s": "Does he have a glove?", "zh": "他有手套嗎？"}, {"s": "I have a boat.", "zh": "我有一艘船。"}, {"s": "I don't have a boat.", "zh": "我沒有船。"}];let i=0,score=0,firstTry=true,sound=true,sec=0,wrong=[],placed=[];
+const QS=[{"en": "Do you have a boat?", "zh": "你有一艘船嗎？"}, {"en": "He has a glove.", "zh": "他有一隻手套。"}, {"en": "She doesn't have a glove.", "zh": "她沒有手套。"}, {"en": "Does he have a glove?", "zh": "他有手套嗎？"}, {"en": "I have a boat.", "zh": "我有一艘船。"}, {"en": "I don't have a boat.", "zh": "我沒有船。"}];let i=0,score=0,firstTry=true,sound=true,sec=0,wrong=[],placed=[];
 const app=document.getElementById('app');
 setInterval(()=>{sec++;document.getElementById('timer').textContent='⏱ '+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')},1000);
 let AC;function ac(){if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();return AC}

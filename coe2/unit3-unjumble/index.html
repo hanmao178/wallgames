@@ -28,7 +28,7 @@ div[style*="clamp(30px"]{font-size:clamp(39px,7.8vw,68px)!important}
 <header><span class="pill" id="prog"></span><span class="pill" id="timer">⏱ 0:00</span><span class="pill" id="score">得分 0</span><button id="soundBtn">🔊 音效開</button></header>
 <div id="bar"><div id="fill"></div></div><main id="app"></main>
 <script>
-const QS=[{"s": "It's a cow.", "zh": "它是一頭牛。"}, {"s": "What are these?", "zh": "這些是什麼？"}, {"s": "It's a skunk.", "zh": "它是一隻臭鼬。"}, {"s": "It's an owl.", "zh": "它是一隻貓頭鷹。"}, {"s": "What are those?", "zh": "那些是什麼？"}, {"s": "They're goats.", "zh": "牠們是山羊。"}, {"s": "They're monkeys.", "zh": "牠們是猴子。"}];let i=0,score=0,firstTry=true,sound=true,sec=0,wrong=[],placed=[];
+const QS=[{"en": "It's a cow.", "zh": "它是一頭牛。"}, {"en": "What are these?", "zh": "這些是什麼？"}, {"en": "It's a skunk.", "zh": "它是一隻臭鼬。"}, {"en": "It's an owl.", "zh": "它是一隻貓頭鷹。"}, {"en": "What are those?", "zh": "那些是什麼？"}, {"en": "They're goats.", "zh": "牠們是山羊。"}, {"en": "They're monkeys.", "zh": "牠們是猴子。"}];let i=0,score=0,firstTry=true,sound=true,sec=0,wrong=[],placed=[];
 const app=document.getElementById('app');
 setInterval(()=>{sec++;document.getElementById('timer').textContent='⏱ '+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')},1000);
 let AC;function ac(){if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();return AC}
