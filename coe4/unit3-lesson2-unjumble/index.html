@@ -18,7 +18,7 @@ h1{font-size:clamp(22px,4vw,32px);margin:0 0 6px}.hint{color:#567;margin-bottom:
 <header><span class="pill" id="prog"></span><span class="pill" id="timer">⏱ 0:00</span><span class="pill" id="score">得分 0</span><button id="soundBtn">🔊 音效開</button></header>
 <div id="bar"><div id="fill"></div></div><main id="app"></main>
 <script>
-const QS=["What did you do last week?", "I finished my homework yesterday.", "She didn't call me one hour ago.", "We watched a movie last night.", "He didn't see this message before.", "They traveled to Japan last summer.", "I wasn't busy yesterday.", "What did she do yesterday?", "I went shopping.", "I got a haircut.", "I bought some fruit.", "I borrowed a book.", "I watched a movie.", "I walked my dog."];let i=0,score=0,firstTry=true,sound=true,sec=0,wrong=[],placed=[];
+const QS=[{"en": "What did you do last week?", "zh": "你上週做了什麼？"}, {"en": "I finished my homework yesterday.", "zh": "我昨天完成了功課。"}, {"en": "She didn't call me one hour ago.", "zh": "她一小時前沒有打電話給我。"}, {"en": "We watched a movie last night.", "zh": "我們昨晚看了一部電影。"}, {"en": "He didn't see this message before.", "zh": "他之前沒有看過這則訊息。"}, {"en": "They traveled to Japan last summer.", "zh": "他們去年夏天去了日本旅行。"}, {"en": "I wasn't busy yesterday.", "zh": "我昨天不忙。"}, {"en": "What did she do yesterday?", "zh": "她昨天做了什麼？"}, {"en": "I went shopping.", "zh": "我去購物了。"}, {"en": "I got a haircut.", "zh": "我去剪頭髮了。"}, {"en": "I bought some fruit.", "zh": "我買了一些水果。"}, {"en": "I borrowed a book.", "zh": "我借了一本書。"}, {"en": "I watched a movie.", "zh": "我看了一部電影。"}, {"en": "I walked my dog.", "zh": "我遛了我的狗。"}];let i=0,score=0,firstTry=true,sound=true,sec=0,wrong=[],placed=[];
 const app=document.getElementById('app');
 setInterval(()=>{sec++;document.getElementById('timer').textContent='⏱ '+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')},1000);
 let AC;function ac(){if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();return AC}
@@ -27,9 +27,9 @@ const sClick=()=>tone(700,0,.06,'square',.05),sRight=()=>[880,1175,1568].forEach
 function sFinish(){[523,659,784,1047].forEach((f,k)=>tone(f,k*.13,.4,'triangle',.2));if(!sound)return;const c=ac();for(let k=0;k<26;k++){const b=c.createBuffer(1,c.sampleRate*.05,c.sampleRate),d=b.getChannelData(0);for(let j=0;j<d.length;j++)d[j]=(Math.random()*2-1)*(1-j/d.length);const s=c.createBufferSource(),v=c.createGain(),f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=1500;s.buffer=b;v.gain.value=.12;s.connect(f).connect(v).connect(c.destination);s.start(c.currentTime+.5+Math.random()*1.1)}}
 document.getElementById('soundBtn').onclick=e=>{sound=!sound;e.target.textContent=sound?'🔊 音效開':'🔇 音效關';if(sound)sClick()};
 function tokens(s){return s.replace(/([.,?])/g,' $1').split(/\s+/).filter(Boolean)}
-function shuffle(a){a=[...a];for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}if(a.join(' ')===tokens(QS[i]).join(' ')&&a.length>2)[a[0],a[1]]=[a[1],a[0]];return a}
+function shuffle(a){a=[...a];for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}if(a.join(' ')===tokens(QS[i].en).join(' ')&&a.length>2)[a[0],a[1]]=[a[1],a[0]];return a}
 let bank=[];
-function show(){firstTry=true;placed=[];bank=shuffle(tokens(QS[i]).map((t,k)=>({t,k})));
+function show(){firstTry=true;placed=[];bank=shuffle(tokens(QS[i].en).map((t,k)=>({t,k})));
  document.getElementById('prog').textContent='第 '+(i+1)+' / '+QS.length+' 題';
  document.getElementById('score').textContent='得分 '+score;
  document.getElementById('fill').style.width=(i/QS.length*100)+'%';
@@ -46,15 +46,15 @@ function render(){
  bk.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{sClick();placed.push(bank.find(p=>p.k==b.dataset.k));render()});
 }
 function check(){
- const got=placed.map(p=>p.t).join(' '),want=tokens(QS[i]).join(' ');
+ const got=placed.map(p=>p.t).join(' '),want=tokens(QS[i].en).join(' ');
  if(got===want){sRight();if(firstTry)score+=Math.round(100/QS.length);
   document.getElementById('score').textContent='得分 '+score;
-  document.getElementById('msg').textContent='答對了！'+QS[i];
+  document.getElementById('msg').textContent='答對了！'+QS[i].en;
   document.getElementById('check').style.display='none';
   document.getElementById('next').style.display='inline-block';
-  const u=new SpeechSynthesisUtterance(QS[i]);u.lang='en-US';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u);
- }else{sWrong();if(firstTry)wrong.push(QS[i]);firstTry=false;
-  document.getElementById('msg').textContent=placed.length<tokens(QS[i]).length?'還沒排完喔！':'再想想看，順序不太對。';}
+  const u=new SpeechSynthesisUtterance(QS[i].en);u.lang='en-US';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u);
+ }else{sWrong();if(firstTry)wrong.push(QS[i].en);firstTry=false;
+  document.getElementById('msg').textContent=placed.length<tokens(QS[i].en).length?'還沒排完喔！':'再想想看，順序不太對。';}
 }
 function finish(){document.getElementById('fill').style.width='100%';sFinish();
  const stars=score>=90?3:score>=60?2:1;

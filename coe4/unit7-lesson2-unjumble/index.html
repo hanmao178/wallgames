@@ -18,7 +18,7 @@ h1{font-size:clamp(22px,4vw,32px);margin:0 0 6px}.hint{color:#567;margin-bottom:
 <header><span class="pill" id="prog"></span><span class="pill" id="timer">⏱ 0:00</span><span class="pill" id="score">得分 0</span><button id="soundBtn">🔊 音效開</button></header>
 <div id="bar"><div id="fill"></div></div><main id="app"></main>
 <script>
-const QS=["He should blow his nose.", "She should stay in bed.", "They shouldn't eat too much.", "He should see a dentist.", "She should drink some hot tea.", "You should take your temperature.", "He shouldn't always forget his books.", "What's your advice to him?", "They shouldn't speed. They have kids in their car."];let i=0,score=0,firstTry=true,sound=true,sec=0,wrong=[],placed=[];
+const QS=[{"en": "He should blow his nose.", "zh": "他應該擤鼻涕。"}, {"en": "She should stay in bed.", "zh": "她應該躺在床上。"}, {"en": "They shouldn't eat too much.", "zh": "他們不應該吃太多。"}, {"en": "He should see a dentist.", "zh": "他應該看牙醫。"}, {"en": "She should drink some hot tea.", "zh": "她應該喝一些熱茶。"}, {"en": "You should take your temperature.", "zh": "你應該量體溫。"}, {"en": "He shouldn't always forget his books.", "zh": "他不應該總是忘記他的書。"}, {"en": "What's your advice to him?", "zh": "你給他的建議是什麼？"}, {"en": "They shouldn't speed. They have kids in their car.", "zh": "他們不應該超速。他們車上有小孩。"}];let i=0,score=0,firstTry=true,sound=true,sec=0,wrong=[],placed=[];
 const app=document.getElementById('app');
 setInterval(()=>{sec++;document.getElementById('timer').textContent='⏱ '+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')},1000);
 let AC;function ac(){if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();return AC}
@@ -27,9 +27,9 @@ const sClick=()=>tone(700,0,.06,'square',.05),sRight=()=>[880,1175,1568].forEach
 function sFinish(){[523,659,784,1047].forEach((f,k)=>tone(f,k*.13,.4,'triangle',.2));if(!sound)return;const c=ac();for(let k=0;k<26;k++){const b=c.createBuffer(1,c.sampleRate*.05,c.sampleRate),d=b.getChannelData(0);for(let j=0;j<d.length;j++)d[j]=(Math.random()*2-1)*(1-j/d.length);const s=c.createBufferSource(),v=c.createGain(),f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=1500;s.buffer=b;v.gain.value=.12;s.connect(f).connect(v).connect(c.destination);s.start(c.currentTime+.5+Math.random()*1.1)}}
 document.getElementById('soundBtn').onclick=e=>{sound=!sound;e.target.textContent=sound?'🔊 音效開':'🔇 音效關';if(sound)sClick()};
 function tokens(s){return s.replace(/([.,?])/g,' $1').split(/\s+/).filter(Boolean)}
-function shuffle(a){a=[...a];for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}if(a.join(' ')===tokens(QS[i]).join(' ')&&a.length>2)[a[0],a[1]]=[a[1],a[0]];return a}
+function shuffle(a){a=[...a];for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}if(a.join(' ')===tokens(QS[i].en).join(' ')&&a.length>2)[a[0],a[1]]=[a[1],a[0]];return a}
 let bank=[];
-function show(){firstTry=true;placed=[];bank=shuffle(tokens(QS[i]).map((t,k)=>({t,k})));
+function show(){firstTry=true;placed=[];bank=shuffle(tokens(QS[i].en).map((t,k)=>({t,k})));
  document.getElementById('prog').textContent='第 '+(i+1)+' / '+QS.length+' 題';
  document.getElementById('score').textContent='得分 '+score;
  document.getElementById('fill').style.width=(i/QS.length*100)+'%';
@@ -46,15 +46,15 @@ function render(){
  bk.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{sClick();placed.push(bank.find(p=>p.k==b.dataset.k));render()});
 }
 function check(){
- const got=placed.map(p=>p.t).join(' '),want=tokens(QS[i]).join(' ');
+ const got=placed.map(p=>p.t).join(' '),want=tokens(QS[i].en).join(' ');
  if(got===want){sRight();if(firstTry)score+=Math.round(100/QS.length);
   document.getElementById('score').textContent='得分 '+score;
-  document.getElementById('msg').textContent='答對了！'+QS[i];
+  document.getElementById('msg').textContent='答對了！'+QS[i].en;
   document.getElementById('check').style.display='none';
   document.getElementById('next').style.display='inline-block';
-  const u=new SpeechSynthesisUtterance(QS[i]);u.lang='en-US';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u);
- }else{sWrong();if(firstTry)wrong.push(QS[i]);firstTry=false;
-  document.getElementById('msg').textContent=placed.length<tokens(QS[i]).length?'還沒排完喔！':'再想想看，順序不太對。';}
+  const u=new SpeechSynthesisUtterance(QS[i].en);u.lang='en-US';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u);
+ }else{sWrong();if(firstTry)wrong.push(QS[i].en);firstTry=false;
+  document.getElementById('msg').textContent=placed.length<tokens(QS[i].en).length?'還沒排完喔！':'再想想看，順序不太對。';}
 }
 function finish(){document.getElementById('fill').style.width='100%';sFinish();
  const stars=score>=90?3:score>=60?2:1;
