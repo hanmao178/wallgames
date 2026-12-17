@@ -38,7 +38,7 @@ div[style*="clamp(30px"]{font-size:clamp(39px,7.8vw,68px)!important}
 <div id="bar"><div id="fill"></div></div>
 <main id="app"></main>
 <script>
-const QS=[{"q": "Mia: It's very ________ today.", "options": ["snow", "hot", "spring", "morning"], "answer": "hot", "why": "hot"}, {"q": "Lucy: Is it hot in the ________?", "options": ["snowy", "rainy", "spring", "windy"], "answer": "spring", "why": "spring"}, {"q": "Ali: Is it ________ in the winter?", "options": ["cold", "evening", "sunny", "summer"], "answer": "cold", "why": "cold"}, {"q": "Caitlin: There's a party in the ________!", "options": ["evening", "rainy", "sunny", "spring"], "answer": "evening", "why": "evening"}];
+const QS=[{"q": "Mia: It's very ________ today.", "options": ["snow", "hot", "spring", "morning"], "answer": "hot", "why": "hot", "img": "https://pub-6849ad703f6f4e3c97c9bd20c5e41f52.r2.dev/hc2/u8p1.jpg"}, {"q": "Lucy: Is it hot in the ________?", "options": ["snowy", "rainy", "spring", "windy"], "answer": "spring", "why": "spring", "img": "https://pub-6849ad703f6f4e3c97c9bd20c5e41f52.r2.dev/hc2/u8p2.jpg"}, {"q": "Ali: Is it ________ in the winter?", "options": ["cold", "evening", "sunny", "summer"], "answer": "cold", "why": "cold", "img": "https://pub-6849ad703f6f4e3c97c9bd20c5e41f52.r2.dev/hc2/u8p3.jpg"}, {"q": "Caitlin: There's a party in the ________!", "options": ["evening", "rainy", "sunny", "spring"], "answer": "evening", "why": "evening", "img": "https://pub-6849ad703f6f4e3c97c9bd20c5e41f52.r2.dev/hc2/u8p4.jpg"}];
 let i=0,score=0,firstTry=true,sound=true,sec=0,wrong=[];
 const app=document.getElementById('app');
 setInterval(()=>{sec++;document.getElementById('timer').textContent='⏱ '+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')},1000);
