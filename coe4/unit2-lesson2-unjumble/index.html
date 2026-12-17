@@ -33,7 +33,7 @@ function show(){firstTry=true;placed=[];bank=shuffle(tokens(QS[i].en).map((t,k)=
  document.getElementById('prog').textContent='第 '+(i+1)+' / '+QS.length+' 題';
  document.getElementById('score').textContent='得分 '+score;
  document.getElementById('fill').style.width=(i/QS.length*100)+'%';
- app.innerHTML='<h1>句型重組</h1><div class="hint">點字卡排成正確的句子，點已排的字卡可以拿掉。</div><div id="answer"></div><div id="bank"></div><div id="msg"></div><button class="act sub" id="check">檢查答案</button><button class="act" id="next" style="display:none">'+(i+1<QS.length?'下一題 →':'看成績')+'</button>';
+ app.innerHTML='<h1>句型重組</h1><div class="hint">看中文，點字卡排成正確的英文句子。</div><div style="font-size:clamp(30px,6vw,52px);font-weight:700;text-align:center;border:4px solid #123;border-radius:12px;padding:22px 12px;margin-bottom:18px">'+QS[i].zh+'</div><div id="answer"></div><div id="bank"></div><div id="msg"></div><button class="act sub" id="check">檢查答案</button><button class="act" id="next" style="display:none">'+(i+1<QS.length?'下一題 →':'看成績')+'</button>';
  render();
  document.getElementById('check').onclick=check;
  document.getElementById('next').onclick=()=>{sClick();i++;i<QS.length?show():finish()};
