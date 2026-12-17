@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HC5 Unit 4 完成句子</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:"Comic Sans MS","Comic Neue","Chalkboard SE","Noto Sans TC",cursive,sans-serif;background:#102a5c;color:#123}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;color:#fff;max-width:1000px;margin:auto;flex-wrap:wrap;gap:8px}
+.pill{background:#1d3f7d;border-radius:999px;padding:6px 14px;font-weight:700}button{font-family:inherit;cursor:pointer}
+#soundBtn{background:#1d3f7d;color:#fff;border:0;border-radius:999px;padding:8px 14px;font-weight:700}
+#bar{height:10px;background:#1d3f7d;max-width:1000px;margin:0 auto 14px;border-radius:99px;overflow:hidden}#fill{height:100%;width:0;background:linear-gradient(90deg,#2ee6a8,#39c2ff);transition:width .3s}
+main{background:#fff;border-radius:24px;max-width:1000px;margin:0 auto 24px;padding:22px}
+h1{font-size:clamp(22px,4vw,32px);margin:0 0 6px}.hint{color:#567;margin-bottom:16px}
+#bank{border:3px solid #d5dde8;border-radius:16px;padding:14px;display:flex;flex-wrap:wrap;gap:12px;min-height:84px;background:#fbfcfe}
+.tile{border:0;border-radius:12px;padding:14px 26px;font-size:clamp(20px,3.4vw,28px);font-weight:700;color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.18);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.tile.drag{position:fixed;z-index:50;pointer-events:none;opacity:.92;transform:translate(-50%,-50%) rotate(-2deg)}
+.tile.used{visibility:hidden}
+#sentence{font-size:clamp(26px,5vw,44px);font-weight:700;line-height:1.9;margin:34px 8px;text-align:center}
+#slot{display:inline-flex;align-items:center;justify-content:center;min-width:170px;min-height:58px;border:4px dashed #b9cdf5;border-radius:14px;vertical-align:middle;padding:2px 14px;background:#f6f9ff;color:#89a;font-size:clamp(20px,3.4vw,28px)}
+#slot.over{border-color:#2fbf71;background:#eafff3}
+#slot.filled{border-style:solid;color:#fff}
+#msg{font-size:20px;font-weight:700;margin:16px 0;min-height:30px;text-align:center}
+.act{background:#2fbf71;color:#fff;border:0;border-radius:999px;padding:12px 28px;font-size:19px;font-weight:700}
+.act.sub{background:#fff;color:#123;border:3px solid #c9d9ff}
+.row{text-align:center}.center{text-align:center}.stars{font-size:44px;letter-spacing:6px}
+</style><style id="bigfont">
+h1{font-size:clamp(29px,5.2vw,42px)!important}
+.hint{font-size:20px!important}
+.opt{font-size:clamp(26px,4.4vw,36px)!important}
+.tile{font-size:clamp(26px,4.4vw,36px)!important}
+#sentence{font-size:clamp(34px,6.5vw,57px)!important}
+#slot{font-size:clamp(26px,4.4vw,36px)!important;min-height:75px!important}
+#msg{font-size:26px!important}
+.act{font-size:25px!important}
+div[style*="clamp(30px"]{font-size:clamp(39px,7.8vw,68px)!important}
+</style></head><body>
+<header><span class="pill" id="prog"></span><span class="pill" id="timer">⏱ 0:00</span><span class="pill" id="score">得分 0</span><button id="soundBtn">🔊 音效開</button></header>
+<div id="bar"><div id="fill"></div></div><main id="app"></main>
+<script>
+const QS=[{"q": "We are going to see a ___.", "options": ["museum", "elevator", "dinosaur", "gift shop"], "answer": "dinosaur", "why": "We are going to see a dinosaur."}, {"q": "They go to the ___ to eat.", "options": ["aquarium", "tour guide", "cafeteria", "exhibit"], "answer": "cafeteria", "why": "They go to the cafeteria to eat."}, {"q": "I am going to ___ the world.", "options": ["visit", "travel", "have", "stay"], "answer": "travel", "why": "I am going to travel the world."}, {"q": "She is going to stay at a ___.", "options": ["hotel", "aquarium", "museum", "elevator"], "answer": "hotel", "why": "She is going to stay at a hotel."}, {"q": "We are going to be ___", "options": ["next year", "next week", "famous", "tomorrow"], "answer": "famous", "why": "We are going to be famous"}, {"q": "They ___ going to have tests.", "options": ["aren't", "isn't", "is", "am not"], "answer": "aren't", "why": "They aren't going to have tests."}, {"q": "Ask the ___ for help.", "options": ["dinosaur", "museum", "exhibit", "tour guide"], "answer": "tour guide", "why": "Ask the tour guide for help."}, {"q": "He wants a ___ of a dinosaur.", "options": ["museum", "poster", "gift shop", "elevator"], "answer": "poster", "why": "He wants a poster of a dinosaur."}];const COLORS=['#3d9be9','#f28c28','#3d9970','#d64541','#7d5ba6','#e56399'];
+let i=0,score=0,firstTry=true,sound=true,sec=0,wrong=[],chosen=null;
+const app=document.getElementById('app');
+setInterval(()=>{sec++;document.getElementById('timer').textContent='⏱ '+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')},1000);
+let AC;function ac(){if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();return AC}
+function tone(f,t,d,ty='sine',g=.18){if(!sound)return;const c=ac(),o=c.createOscillator(),v=c.createGain();o.type=ty;o.frequency.value=f;v.gain.setValueAtTime(g,c.currentTime+t);v.gain.exponentialRampToValueAtTime(.001,c.currentTime+t+d);o.connect(v).connect(c.destination);o.start(c.currentTime+t);o.stop(c.currentTime+t+d)}
+const sClick=()=>tone(700,0,.06,'square',.05),sRight=()=>[880,1175,1568].forEach((f,k)=>tone(f,k*.09,.28,'triangle',.2)),sWrong=()=>{tone(160,0,.35,'sawtooth',.12);tone(120,.05,.35,'sawtooth',.1)};
+function sFinish(){[523,659,784,1047].forEach((f,k)=>tone(f,k*.13,.4,'triangle',.2));if(!sound)return;const c=ac();for(let k=0;k<26;k++){const b=c.createBuffer(1,c.sampleRate*.05,c.sampleRate),d=b.getChannelData(0);for(let j=0;j<d.length;j++)d[j]=(Math.random()*2-1)*(1-j/d.length);const s=c.createBufferSource(),v=c.createGain(),f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=1500;s.buffer=b;v.gain.value=.12;s.connect(f).connect(v).connect(c.destination);s.start(c.currentTime+.5+Math.random()*1.1)}}
+document.getElementById('soundBtn').onclick=e=>{sound=!sound;e.target.textContent=sound?'🔊 音效開':'🔇 音效關';if(sound)sClick()};
+function shuffle(a){a=[...a];for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+function show(){firstTry=true;chosen=null;const q=QS[i];
+ document.getElementById('prog').textContent='第 '+(i+1)+' / '+QS.length+' 題';
+ document.getElementById('score').textContent='得分 '+score;
+ document.getElementById('fill').style.width=(i/QS.length*100)+'%';
+ const parts=q.q.split('___');
+ app.innerHTML='<h1>完成句子</h1><div class="hint">把上方的字卡拖進空格，也可以直接點字卡。</div><div id="bank">'+
+  shuffle(q.options.map((o,k)=>({o,c:COLORS[k%COLORS.length]}))).map(x=>'<button class="tile" data-v="'+x.o.replace(/"/g,'&quot;')+'" style="background:'+x.c+'">'+x.o+'</button>').join('')+
+  '</div><div id="sentence">'+parts[0]+'<span id="slot">?</span>'+(parts[1]||'')+'</div><div id="msg"></div><div class="row"><button class="act sub" id="submit">Submit Answers</button> <button class="act" id="next" style="display:none">'+(i+1<QS.length?'下一題 →':'看成績')+'</button></div>';
+ app.querySelectorAll('.tile').forEach(t=>drag(t));
+ document.getElementById('slot').onclick=()=>{if(chosen){chosen=null;render()}};
+ document.getElementById('submit').onclick=submit;
+ document.getElementById('next').onclick=()=>{sClick();i++;i<QS.length?show():finish()};
+}
+function render(){const slot=document.getElementById('slot');
+ app.querySelectorAll('.tile').forEach(t=>t.classList.toggle('used',chosen&&t.dataset.v===chosen.v));
+ if(chosen){slot.textContent=chosen.v;slot.className='filled';slot.style.background=chosen.c}
+ else{slot.textContent='?';slot.className='';slot.style.background=''}
+}
+function drag(t){let sx,sy,moved,clone;
+ t.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;moved=false;
+  const move=ev=>{if(Math.hypot(ev.clientX-sx,ev.clientY-sy)>8&&!moved){moved=true;clone=t.cloneNode(true);clone.classList.add('drag');document.body.appendChild(clone)}
+   if(moved){clone.style.left=ev.clientX+'px';clone.style.top=ev.clientY+'px';
+    const r=document.getElementById('slot').getBoundingClientRect();
+    document.getElementById('slot').classList.toggle('over',ev.clientX>r.left&&ev.clientX<r.right&&ev.clientY>r.top&&ev.clientY<r.bottom)}};
+  const up=ev=>{document.removeEventListener('pointermove',move);document.removeEventListener('pointerup',up);
+   if(clone)clone.remove();document.getElementById('slot').classList.remove('over');
+   if(!moved){sClick();chosen={v:t.dataset.v,c:t.style.background};render();return}
+   const r=document.getElementById('slot').getBoundingClientRect();
+   if(ev.clientX>r.left-30&&ev.clientX<r.right+30&&ev.clientY>r.top-30&&ev.clientY<r.bottom+30){sClick();chosen={v:t.dataset.v,c:t.style.background};render()}};
+  document.addEventListener('pointermove',move);document.addEventListener('pointerup',up);});
+}
+function submit(){const q=QS[i];
+ if(!chosen){document.getElementById('msg').textContent='先把字卡拖進空格喔！';return}
+ if(chosen.v===q.answer){sRight();if(firstTry)score+=Math.round(100/QS.length);
+  document.getElementById('score').textContent='得分 '+score;
+  document.getElementById('msg').textContent='答對了！'+q.why;
+  document.getElementById('submit').style.display='none';
+  document.getElementById('next').style.display='inline-block';
+  const u=new SpeechSynthesisUtterance(q.why);u.lang='en-US';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u);
+ }else{sWrong();if(firstTry)wrong.push(q.q+' → '+q.answer);firstTry=false;
+  document.getElementById('msg').textContent='再想想看！';chosen=null;render();}
+}
+function finish(){document.getElementById('fill').style.width='100%';sFinish();
+ const stars=score>=90?3:score>=60?2:1;
+ app.innerHTML='<div class="center"><h1>完成！</h1><div class="stars">'+'★'.repeat(stars)+'☆'.repeat(3-stars)+'</div><p style="font-size:24px;font-weight:700">得分 '+score+'　時間 '+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')+'</p>'+(wrong.length?'<h2>錯題回顧</h2>'+wrong.map(q=>'<p>'+q+'</p>').join(''):'<p>全部一次答對，太厲害了！</p>')+'<button class="act" onclick="location.reload()">再玩一次</button></div>';
+}
+show();
+</script><script id="yfont">
+(function(){let busy=false;function fix(root){if(busy)return;busy=true;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const nodes=[];while(w.nextNode()){const n=w.currentNode;if(n.nodeValue.includes('Y')&&n.parentNode.tagName!=='SPAN')nodes.push(n)}
+nodes.forEach(n=>{const frag=document.createDocumentFragment();n.nodeValue.split('Y').forEach((part,i,arr)=>{frag.appendChild(document.createTextNode(part));if(i<arr.length-1){const s=document.createElement('span');s.style.fontFamily="'MS PGothic','MS Gothic',sans-serif";s.textContent='Y';frag.appendChild(s)}});n.parentNode.replaceChild(frag,n)});busy=false}
+const obs=new MutationObserver(()=>{obs.disconnect();fix(document.body);obs.observe(document.body,{childList:true,subtree:true})});
+obs.observe(document.body,{childList:true,subtree:true});fix(document.body)})();
+</script></body></html>
