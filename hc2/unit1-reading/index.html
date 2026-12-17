@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HC2 Unit 1 課文理解</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Comic Sans MS","Comic Neue","Chalkboard SE","Noto Sans TC",cursive,sans-serif;background:#102a5c;color:#123}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;color:#fff;max-width:1000px;margin:auto}
+.pill{background:#1d3f7d;border-radius:999px;padding:6px 14px;font-weight:700}
+button{font-family:inherit;cursor:pointer}
+#soundBtn{background:#1d3f7d;color:#fff;border:0;border-radius:999px;padding:8px 14px;font-weight:700}
+#bar{height:10px;background:#1d3f7d;max-width:1000px;margin:0 auto 14px;border-radius:99px;overflow:hidden}
+#fill{height:100%;width:0;background:linear-gradient(90deg,#2ee6a8,#39c2ff);transition:width .3s}
+main{background:#fff;border-radius:24px;max-width:1000px;margin:0 auto 24px;padding:22px}
+h1{font-size:clamp(22px,4vw,34px);margin:0 60px 18px 0;line-height:1.35}
+#readBtn{float:right;background:#ffd23f;border:0;border-radius:50%;width:56px;height:56px;font-size:24px}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+img.q{width:100%;border-radius:16px;border:3px solid #dbe7ff;background:#f4f8ff}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.opt{background:#eef3ff;border:3px solid #c9d9ff;border-radius:16px;padding:18px 14px;font-size:clamp(17px,2.6vw,23px);font-weight:700;text-align:left;color:#123}
+.opt .lab{display:inline-block;background:#d7e4ff;border-radius:50%;width:34px;height:34px;line-height:34px;text-align:center;margin-right:8px}
+.opt.right{background:#dcffe9;border-color:#2fbf71}.opt.wrong{background:#ffe1e1;border-color:#f26d6d;opacity:.75}
+#msg{font-size:19px;font-weight:700;margin:16px 0;min-height:28px}
+#next{background:#2fbf71;color:#fff;border:0;border-radius:999px;padding:12px 28px;font-size:19px;font-weight:700;display:none}
+.center{text-align:center}.stars{font-size:44px;letter-spacing:6px}
+@media(max-width:720px){.layout{grid-template-columns:1fr}.opts{grid-template-columns:1fr 1fr}}
+</style><style id="bigfont">
+h1{font-size:clamp(29px,5.2vw,42px)!important}
+.hint{font-size:20px!important}
+.opt{font-size:clamp(26px,4.4vw,36px)!important}
+.tile{font-size:clamp(26px,4.4vw,36px)!important}
+#sentence{font-size:clamp(34px,6.5vw,57px)!important}
+#slot{font-size:clamp(26px,4.4vw,36px)!important;min-height:75px!important}
+#msg{font-size:26px!important}
+.act{font-size:25px!important}
+div[style*="clamp(30px"]{font-size:clamp(39px,7.8vw,68px)!important}
+</style></head><body>
+<header><span class="pill" id="prog"></span><span class="pill" id="timer">⏱ 0:00</span><span class="pill" id="score">得分 0</span><button id="soundBtn">🔊 音效開</button></header>
+<div id="bar"><div id="fill"></div></div>
+<main id="app"></main>
+<script>
+const QS=[{"q": "What day is it today?", "options": ["It's red.", "It's Lucy.", "It's Monday.", "It's a cat."], "answer": "It's Monday.", "why": "It's Monday."}, {"q": "What's your name?", "options": ["I'm Monday.", "I'm Lucy.", "I'm fine.", "I'm five."], "answer": "I'm Lucy.", "why": "I'm Lucy."}, {"q": "How do you spell \"Lucy\"?", "options": ["L-C-Y-U.", "L-U-C-Y.", "U-Y-C-L.", "Y-U-C-L."], "answer": "L-U-C-Y.", "why": "L-U-C-Y."}, {"q": "What food does Lucy like?", "options": ["Apples.", "Peas and carrots.", "Hamburgers.", "Pizza."], "answer": "Peas and carrots.", "why": "Peas and carrots."}, {"q": "What fruit does Lucy like?", "options": ["Bananas.", "Apples.", "Oranges.", "Grapes."], "answer": "Apples.", "why": "Apples."}, {"q": "How do you spell \"Mendes\"?", "options": ["M-E-N-D-E-S.", "M-A-N-D-A-S.", "M-O-N-D-A-Y.", "M-A-N-D-O."], "answer": "M-E-N-D-E-S.", "why": "M-E-N-D-E-S."}, {"q": "Who says \"Hi! I'm fine.\"?", "options": ["Lucy", "Cody", "Amy", "James"], "answer": "Cody", "why": "Cody"}, {"q": "Who likes hot dogs?", "options": ["Alex", "Lucy", "Amy", "Caitlin"], "answer": "Alex", "why": "Alex"}];
+let i=0,score=0,firstTry=true,sound=true,sec=0,wrong=[];
+const app=document.getElementById('app');
+setInterval(()=>{sec++;document.getElementById('timer').textContent='⏱ '+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')},1000);
+let AC;function ac(){if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();return AC}
+function tone(f,t0,d,type='sine',g=.18){if(!sound)return;const c=ac(),o=c.createOscillator(),v=c.createGain();o.type=type;o.frequency.value=f;v.gain.setValueAtTime(g,c.currentTime+t0);v.gain.exponentialRampToValueAtTime(.001,c.currentTime+t0+d);o.connect(v).connect(c.destination);o.start(c.currentTime+t0);o.stop(c.currentTime+t0+d)}
+function sClick(){tone(700,0,.06,'square',.05)}
+function sRight(){[880,1175,1568].forEach((f,k)=>tone(f,k*.09,.28,'triangle',.2))}
+function sWrong(){tone(160,0,.35,'sawtooth',.12);tone(120,.05,.35,'sawtooth',.1)}
+function sFinish(){[523,659,784,1047].forEach((f,k)=>tone(f,k*.13,.4,'triangle',.2));
+ if(!sound)return;const c=ac();for(let k=0;k<26;k++){const b=c.createBuffer(1,c.sampleRate*.05,c.sampleRate),d=b.getChannelData(0);
+ for(let j=0;j<d.length;j++)d[j]=(Math.random()*2-1)*(1-j/d.length);const s=c.createBufferSource(),v=c.createGain(),f=c.createBiquadFilter();
+ f.type='bandpass';f.frequency.value=1500;s.buffer=b;v.gain.value=.12;s.connect(f).connect(v).connect(c.destination);s.start(c.currentTime+.5+Math.random()*1.1)}}
+document.getElementById('soundBtn').onclick=e=>{sound=!sound;e.target.textContent=sound?'🔊 音效開':'🔇 音效關';if(sound)sClick()};
+function shuffle(a){a=[...a];for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+function show(){
+ firstTry=true;const q=QS[i];
+ document.getElementById('prog').textContent='第 '+(i+1)+' / '+QS.length+' 題';
+ document.getElementById('score').textContent='得分 '+score;
+ document.getElementById('fill').style.width=(i/QS.length*100)+'%';
+ app.innerHTML='<button id="readBtn" title="朗讀">🔊</button><h1>'+q.q+'</h1><div class="layout"><img class="q" src="'+q.img+'" alt=""><div class="opts">'+
+  shuffle(q.options).map((o,k)=>'<button class="opt" data-v="'+o.replace(/"/g,'&quot;')+'"><span class="lab">'+'ABCD'[k]+'</span>'+o+'</button>').join('')+
+  '</div></div><div id="msg"></div><button id="next">'+(i+1<QS.length?'下一題 →':'看成績')+'</button>';
+ document.getElementById('readBtn').onclick=()=>{const t=q.q.replace(/\([^)]*[\u4e00-\u9fff][^)]*\)/g,'');const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)};
+ app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+  if(b.dataset.v===q.answer){sRight();b.classList.add('right');b.innerHTML+=' ✓';
+   if(firstTry)score+=Math.round(100/QS.length);
+   document.getElementById('score').textContent='得分 '+score;
+   document.getElementById('msg').textContent='答對了！'+q.why;
+   app.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+   const n=document.getElementById('next');n.style.display='inline-block';
+   n.onclick=()=>{sClick();i++;i<QS.length?show():finish()};
+  }else{sWrong();b.classList.add('wrong');b.disabled=true;b.innerHTML+=' ✕';
+   if(firstTry)wrong.push(q);firstTry=false;
+   document.getElementById('msg').textContent='再想想看！';}
+ });
+}
+function finish(){
+ document.getElementById('fill').style.width='100%';sFinish();
+ const stars=score>=90?3:score>=60?2:1;
+ app.innerHTML='<div class="center"><h1>完成！</h1><div class="stars">'+'★'.repeat(stars)+'☆'.repeat(3-stars)+'</div>'+
+ '<p style="font-size:24px;font-weight:700">得分 '+score+'　時間 '+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')+'</p>'+
+ (wrong.length?'<h2>錯題回顧</h2>'+wrong.map(q=>'<p>'+q.q+'<br><b>正解：'+q.answer+'</b>　'+q.why+'</p>').join(''):'<p>全部一次答對，太厲害了！</p>')+
+ '<button id="next" style="display:inline-block" onclick="location.reload()">再玩一次</button></div>';
+}
+show();
+</script><script id="yfont">
+(function(){let busy=false;function fix(root){if(busy)return;busy=true;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const nodes=[];while(w.nextNode()){const n=w.currentNode;if(n.nodeValue.includes('Y')&&n.parentNode.tagName!=='SPAN')nodes.push(n)}
+nodes.forEach(n=>{const frag=document.createDocumentFragment();n.nodeValue.split('Y').forEach((part,i,arr)=>{frag.appendChild(document.createTextNode(part));if(i<arr.length-1){const s=document.createElement('span');s.style.fontFamily="'MS PGothic','MS Gothic',sans-serif";s.textContent='Y';frag.appendChild(s)}});n.parentNode.replaceChild(frag,n)});busy=false}
+const obs=new MutationObserver(()=>{obs.disconnect();fix(document.body);obs.observe(document.body,{childList:true,subtree:true})});
+obs.observe(document.body,{childList:true,subtree:true});fix(document.body)})();
+</script></body></html>
